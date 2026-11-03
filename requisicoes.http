@@ -1,0 +1,51 @@
+### 1. Listar todos os chamados
+GET http://localhost:8080/chamados
+Accept: application/json
+
+### 2. Consultar chamado por ID (existente)
+GET http://localhost:8080/chamados/1
+Accept: application/json
+
+### 3. Consultar chamado por ID (inexistente)
+GET http://localhost:8080/chamados/999
+Accept: application/json
+
+### 4. Filtrar por setor (case-insensitive)
+GET http://localhost:8080/chamados/setor?nome=financeiro
+Accept: application/json
+
+### 5. Filtrar por prioridade (case-insensitive)
+GET http://localhost:8080/chamados/prioridade?nivel=alta
+Accept: application/json
+
+### 6. Buscar pelo título (case-insensitive)
+GET http://localhost:8080/chamados/busca?texto=impressora
+Accept: application/json
+
+### 7. Buscar pelo título sem correspondência
+GET http://localhost:8080/chamados/busca?texto=projetor
+Accept: application/json
+
+### 8. Listar chamados críticos (alta prioridade e não resolvidos)
+GET http://localhost:8080/chamados/criticos
+Accept: application/json
+
+### 9. Retornar resumo de chamados por status
+GET http://localhost:8080/chamados/resumo
+Accept: application/json
+
+### 10. Cadastrar um novo chamado (POST)
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Monitor secundário não dá vídeo via HDMI",
+  "solicitante": "Bruno Ferreira",
+  "setor": "TI",
+  "prioridade": "MEDIA",
+  "status": "ABERTO"
+}
+
+### 11. Verificar o chamado recém-cadastrado (ID 11)
+GET http://localhost:8080/chamados/11
+Accept: application/json
