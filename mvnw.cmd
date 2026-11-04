@@ -25,7 +25,9 @@
 @echo off
 setlocal
 
-rem Detectar JAVA_HOME automaticamente caso não esteja definido no terminal
+rem Detectar JAVA_HOME automaticamente caso nao esteja definido no terminal
+if not exist "%JAVA_HOME%\bin\java.exe" set "JAVA_HOME="
+
 if "%JAVA_HOME%"=="" (
     for /d %%i in ("C:\Program Files\Eclipse Adoptium\jdk-*") do (
         if exist "%%i\bin\java.exe" set "JAVA_HOME=%%i"
@@ -35,6 +37,16 @@ if "%JAVA_HOME%"=="" (
     )
     if not defined JAVA_HOME for /d %%i in ("C:\Program Files\Microsoft\jdk-*") do (
         if exist "%%i\bin\java.exe" set "JAVA_HOME=%%i"
+    )
+    if not defined JAVA_HOME for /d %%e in ("%USERPROFILE%\.vscode\extensions\redhat.java-*") do (
+        for /d %%j in ("%%e\jre\*") do (
+            if exist "%%j\bin\java.exe" set "JAVA_HOME=%%j"
+        )
+    )
+    if not defined JAVA_HOME for /d %%e in ("%USERPROFILE%\.antigravity-ide\extensions\redhat.java-*") do (
+        for /d %%j in ("%%e\jre\*") do (
+            if exist "%%j\bin\java.exe" set "JAVA_HOME=%%j"
+        )
     )
 )
 

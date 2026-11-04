@@ -5,9 +5,7 @@
 **Tecnologias:** Java 21, Spring Boot 3, Maven  
 
 ## Integrantes
-- Nome: [Nome do Aluno 1]
-- Nome: [Nome do Aluno 2]
-- Nome: [Nome do Aluno 3]
+- Wellington Miguel de Jesus Silva - 222116288
 
 ---
 
