@@ -43,11 +43,6 @@ if "%JAVA_HOME%"=="" (
             if exist "%%j\bin\java.exe" set "JAVA_HOME=%%j"
         )
     )
-    if not defined JAVA_HOME for /d %%e in ("%USERPROFILE%\.antigravity-ide\extensions\redhat.java-*") do (
-        for /d %%j in ("%%e\jre\*") do (
-            if exist "%%j\bin\java.exe" set "JAVA_HOME=%%j"
-        )
-    )
 )
 
 if defined JAVA_HOME (

@@ -1,15 +1,48 @@
 package br.ufba.mata76.chamados.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "chamados")
 public class Chamado {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
     private String titulo;
+
+    @Column(nullable = false)
     private String solicitante;
+
+    @Column(nullable = false)
     private String setor;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Prioridade prioridade;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Status status;
 
     public Chamado() {
+    }
+
+    public Chamado(String titulo, String solicitante, String setor, Prioridade prioridade, Status status) {
+        this.titulo = titulo;
+        this.solicitante = solicitante;
+        this.setor = setor;
+        this.prioridade = prioridade;
+        this.status = status;
     }
 
     public Chamado(Long id, String titulo, String solicitante, String setor, Prioridade prioridade, Status status) {
@@ -69,4 +102,3 @@ public class Chamado {
         this.status = status;
     }
 }
-

@@ -10,8 +10,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -102,7 +104,7 @@ class GerenciamentoChamadosApplicationTests {
 
     @Test
     @Order(10)
-    void deveCadastrarNovoChamadoEVerificarPersistenciaEmMemoria() throws Exception {
+    void deveCadastrarNovoChamadoEPersistirNoBanco() throws Exception {
         String novoChamadoJson = """
                 {
                   "titulo": "Monitor secundário não dá vídeo via HDMI",
@@ -133,5 +135,74 @@ class GerenciamentoChamadosApplicationTests {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.abertos").value(5))
                 .andExpect(jsonPath("$.total").value(11));
+    }
+
+    @Test
+    @Order(11)
+    void deveAtualizarChamadoExistenteSemCriarOutroRegistro() throws Exception {
+        String chamadoAtualizadoJson = """
+                {
+                  "titulo": "Monitor secundário não dá vídeo via HDMI (cabo substituído)",
+                  "solicitante": "Bruno Ferreira",
+                  "setor": "TI",
+                  "prioridade": "ALTA",
+                  "status": "EM_ANDAMENTO"
+                }
+                """;
+
+        mockMvc.perform(put("/chamados/11")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(chamadoAtualizadoJson))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(11))
+                .andExpect(jsonPath("$.titulo").value("Monitor secundário não dá vídeo via HDMI (cabo substituído)"))
+                .andExpect(jsonPath("$.prioridade").value("ALTA"))
+                .andExpect(jsonPath("$.status").value("EM_ANDAMENTO"));
+
+        mockMvc.perform(get("/chamados/resumo"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.abertos").value(4))
+                .andExpect(jsonPath("$.emAndamento").value(4))
+                .andExpect(jsonPath("$.total").value(11));
+    }
+
+    @Test
+    @Order(12)
+    void deveRetornar404AoAtualizarChamadoInexistente() throws Exception {
+        String chamadoAtualizadoJson = """
+                {
+                  "titulo": "Chamado inexistente",
+                  "solicitante": "Teste",
+                  "setor": "TI",
+                  "prioridade": "BAIXA",
+                  "status": "ABERTO"
+                }
+                """;
+
+        mockMvc.perform(put("/chamados/999")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(chamadoAtualizadoJson))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    @Order(13)
+    void deveExcluirChamadoExistenteERetornar204() throws Exception {
+        mockMvc.perform(delete("/chamados/11"))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/chamados/11"))
+                .andExpect(status().isNotFound());
+
+        mockMvc.perform(get("/chamados/resumo"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(10));
+    }
+
+    @Test
+    @Order(14)
+    void deveRetornar404AoExcluirChamadoInexistente() throws Exception {
+        mockMvc.perform(delete("/chamados/999"))
+                .andExpect(status().isNotFound());
     }
 }

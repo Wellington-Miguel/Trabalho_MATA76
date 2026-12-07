@@ -1,16 +1,16 @@
-package br.ufba.mata76.chamados.model;
+package br.ufba.mata76.chamados.dto;
 
-public class ResumoChamados {
+public class ResumoChamadosDTO {
 
     private long abertos;
     private long emAndamento;
     private long resolvidos;
     private long total;
 
-    public ResumoChamados() {
+    public ResumoChamadosDTO() {
     }
 
-    public ResumoChamados(long abertos, long emAndamento, long resolvidos, long total) {
+    public ResumoChamadosDTO(long abertos, long emAndamento, long resolvidos, long total) {
         this.abertos = abertos;
         this.emAndamento = emAndamento;
         this.resolvidos = resolvidos;
@@ -49,4 +49,3 @@ public class ResumoChamados {
         this.total = total;
     }
 }
-

@@ -6,7 +6,7 @@ Accept: application/json
 GET http://localhost:8080/chamados/1
 Accept: application/json
 
-### 3. Consultar chamado por ID (inexistente)
+### 3. Consultar chamado por ID (inexistente - 404)
 GET http://localhost:8080/chamados/999
 Accept: application/json
 
@@ -34,7 +34,7 @@ Accept: application/json
 GET http://localhost:8080/chamados/resumo
 Accept: application/json
 
-### 10. Cadastrar um novo chamado (POST)
+### 10. Cadastrar um novo chamado (POST - 201 Created)
 POST http://localhost:8080/chamados
 Content-Type: application/json
 
@@ -46,6 +46,34 @@ Content-Type: application/json
   "status": "ABERTO"
 }
 
-### 11. Verificar o chamado recém-cadastrado (ID 11)
-GET http://localhost:8080/chamados/11
+### 11. Atualizar um chamado existente (PUT - 200 OK)
+PUT http://localhost:8080/chamados/11
+Content-Type: application/json
+
+{
+  "titulo": "Monitor secundário não dá vídeo via HDMI (cabo substituído)",
+  "solicitante": "Bruno Ferreira",
+  "setor": "TI",
+  "prioridade": "ALTA",
+  "status": "EM_ANDAMENTO"
+}
+
+### 12. Atualizar chamado inexistente (PUT - 404 Not Found)
+PUT http://localhost:8080/chamados/999
+Content-Type: application/json
+
+{
+  "titulo": "Chamado inexistente",
+  "solicitante": "Teste",
+  "setor": "TI",
+  "prioridade": "BAIXA",
+  "status": "ABERTO"
+}
+
+### 13. Excluir um chamado existente (DELETE - 204 No Content)
+DELETE http://localhost:8080/chamados/11
+Accept: application/json
+
+### 14. Excluir chamado inexistente (DELETE - 404 Not Found)
+DELETE http://localhost:8080/chamados/999
 Accept: application/json
